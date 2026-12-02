@@ -70,5 +70,5 @@ app.use((error, req, res, next) => {
   res.status(500).json({ error: 'Something went wrong. Try again.' });
 });
 
-app.listen(PORT, () => console.log('Daymark listening on port ' + PORT));
+app.listen(PORT, () => console.log('Suntek listening on port ' + PORT));
 

@@ -1,6 +1,6 @@
-# Daymark
+# Suntek
 
-Daymark is a task and time tracker built with React, Vite, Node.js, Express, and Supabase. It provides email/password authentication, private task management, a live timer, session history, and daily productivity summaries.
+Suntek is a task and time tracker built with React, Vite, Node.js, Express, and Supabase. It provides email/password authentication, private task management, a live timer, session history, and daily productivity summaries.
 
 **Live demo** — Deployment requires a Supabase project and a Render service. Follow the deployment steps below.
 

@@ -47,7 +47,7 @@ function AuthForm({ client }) {
       </form>
       {message && <p className={failed ? 'error' : 'notice'} role={failed ? 'alert' : 'status'}>{message}</p>}
       <button className="text-button" disabled={busy} onClick={() => { setSignUp(!signUp); setMessage(''); }}>
-        {signUp ? 'Already have an account? Sign in' : 'New to Daymark? Create an account'}
+        {signUp ? 'Already have an account? Sign in' : 'New to Suntek? Create an account'}
       </button>
     </div>
   </main>;
@@ -84,14 +84,14 @@ function App({ client }) {
     if (error) setAuthError(error.message);
   }
 
-  if (session === undefined) return <main className="loading" role="status">Loading Daymark…</main>;
+  if (session === undefined) return <main className="loading" role="status">Loading Suntek…</main>;
   if (!session) return <AuthForm client={client} />;
   return <Dashboard key={session.user.id} email={session.user.email} api={api}
     signOut={signOut} authError={authError} />;
 }
 
 const root = createRoot(document.getElementById('root'));
-root.render(<main className="loading" role="status">Loading Daymark…</main>);
+root.render(<main className="loading" role="status">Loading Suntek…</main>);
 try {
   const response = await fetch('/api/config');
   const config = await response.json();
