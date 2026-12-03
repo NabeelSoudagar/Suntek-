@@ -9,7 +9,6 @@ function AuthForm({ client }) {
   const [signUp, setSignUp] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  const [failed, setFailed] = useState(false);
 
   async function submit(event) {
     event.preventDefault();
@@ -19,15 +18,13 @@ function AuthForm({ client }) {
     const credentials = { email: form.get('email').trim(), password: form.get('password') };
     try {
       const response = signUp
-        ? await client.auth.signUp({ ...credentials, options: { emailRedirectTo: window.location.origin } })
+        ? await client.auth.signUp(credentials)
         : await client.auth.signInWithPassword(credentials);
       if (response.error) throw response.error;
       if (signUp && !response.data.session) {
-        setFailed(false);
-        setMessage('Check your email to confirm your account, then sign in.');
+        throw new Error('Signup did not start a session. Ask the app administrator to turn off Confirm email in Supabase.');
       }
     } catch (error) {
-      setFailed(true);
       setMessage(error.message);
     } finally {
       setBusy(false);
@@ -45,7 +42,7 @@ function AuthForm({ client }) {
           autoComplete={signUp ? 'new-password' : 'current-password'} /></label>
         <button className="primary" disabled={busy}>{busy ? 'Please wait…' : signUp ? 'Sign up' : 'Sign in'}</button>
       </form>
-      {message && <p className={failed ? 'error' : 'notice'} role={failed ? 'alert' : 'status'}>{message}</p>}
+      {message && <p className="error" role="alert">{message}</p>}
       <button className="text-button" disabled={busy} onClick={() => { setSignUp(!signUp); setMessage(''); }}>
         {signUp ? 'Already have an account? Sign in' : 'New to Suntek? Create an account'}
       </button>

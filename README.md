@@ -9,7 +9,7 @@ Suntek is a task and time tracker built with React, Vite, Node.js, Express, and 
 1. Install Node.js 22.12 or newer and npm.
 2. Create a Supabase project and run [the migration](supabase/migrations/001_tracker.sql) in its SQL Editor.
 3. Copy `.env.example` to `.env`. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` from the project's Connect dialog. A legacy `anon` key also works.
-4. In Supabase Auth URL Configuration, set the site URL to `http://localhost:5173` for local development. Add that exact address to the allowed redirect URLs when using the same Supabase project for production.
+4. In Supabase, open **Authentication ? Sign In / Providers ? Email**, turn off **Confirm email**, and save. New users sign in immediately after signup.
 5. Install dependencies and start the app.
 
    ```sh
@@ -17,11 +17,9 @@ Suntek is a task and time tracker built with React, Vite, Node.js, Express, and 
    npm run dev
    ```
 
-6. Open [http://localhost:5173](http://localhost:5173), create an account, and confirm your email if prompted. Vite proxies the API to port 3000 by default.
+6. Open [http://localhost:5173](http://localhost:5173) and create an account. Vite proxies the API to port 3000 by default.
 
-Run `npm run build` followed by `npm start` to serve the production build locally. Open port 3000 and add that origin to the allowed redirect URLs if testing email confirmation there.
-
-For email confirmation on a hosted Supabase project, the built-in sender only delivers to project team members. Use a team email for local smoke testing or configure [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) to test signup with other addresses.
+Run `npm run build` followed by `npm start` to serve the production build locally. Open port 3000.
 
 ## How it works
 
@@ -58,7 +56,7 @@ Statuses are `pending`, `in_progress`, and `completed`. Manual timestamps are IS
 2. In Render, create a Blueprint from this GitHub repository. [Render Blueprint documentation](https://render.com/docs/infrastructure-as-code).
 3. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` when prompted. The Blueprint builds the React assets and starts the Node.js service. `/api/health` provides the health check.
 4. Set the Supabase Auth site URL and allowed redirect URL to the deployed HTTPS origin. [Supabase redirect URL documentation](https://supabase.com/docs/guides/auth/redirect-urls).
-5. Configure [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp) so reviewers can receive signup confirmation emails.
+5. Turn off **Confirm email** for the production Supabase project so new users can sign up and sign in without an email link.
 6. Verify sign-up, sign-in, sign-out, and a complete timer session at the deployed URL. Add that URL to the Live demo section above. Use a second account to verify that the first account's task and log IDs return 404.
 
 ## Structure
